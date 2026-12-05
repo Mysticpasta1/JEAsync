@@ -47,3 +47,9 @@ config="jeasync.mekanism.mixins.json"
 
 [[mixins]]
 config="jeasync.astralsorcery.mixins.json"
+
+[[mixins]]
+config="jeasync.nep.mixins.json"
+
+[[mixins]]
+config="jeasync.jeed.mixins.json"

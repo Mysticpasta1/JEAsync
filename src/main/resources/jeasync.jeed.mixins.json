@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.jeasync.mixin.compat",
+  "plugin": "dev.jeasync.mixin.compat.TooltipGuardMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "JeedEffectRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

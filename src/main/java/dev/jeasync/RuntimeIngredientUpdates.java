@@ -33,9 +33,13 @@ public final class RuntimeIngredientUpdates {
 		synchronized (chainLock) {
 			tail = tail.handle((ignored, error) -> null).thenRunAsync(() -> {
 				try {
+					TooltipCrashLog.enterSearch();
 					task.run();
 				} catch (Throwable thrown) {
 					LOGGER.error("jeasync: runtime ingredient search update failed", thrown);
+				} finally {
+					TooltipCrashLog.exitSearch();
+					TooltipCrashLog.flushSummary();
 				}
 			}, AsyncPluginSupport.getExecutor());
 		}

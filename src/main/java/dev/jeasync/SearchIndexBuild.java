@@ -43,7 +43,9 @@ import java.util.concurrent.Future;
  * <p>
  * A prefix whose strings throw on a worker (plugin tooltip code is the usual source) is retried on
  * one thread. That keeps a renderer that is not safe to call concurrently from silently leaving the
- * prefix with an empty index.
+ * prefix with an empty index. Per-ingredient tooltip failures are counted through
+ * {@link TooltipCrashLog}, so a broken renderer cannot fill the log with one full report per
+ * ingredient.
  */
 public final class SearchIndexBuild {
 	private static final Logger LOGGER = LogManager.getLogger(SearchIndexBuild.class);
@@ -72,33 +74,37 @@ public final class SearchIndexBuild {
 		}
 
 		long started = System.nanoTime();
-		List<IListElementInfo<?>> elements = new ArrayList<>(infos);
-		int workers = workerCount(elements.size());
-		int threadsUsed = 1;
-		ISearchStorage<IListElement<?>> storage;
-		if (workers > 1) {
-			try {
-				storage = buildParallel(prefixInfo, elements, workers);
-				threadsUsed = workers;
-			} catch (RuntimeException | LinkageError parallelFailure) {
-				LOGGER.warn(
-					"jeasync: the {} index failed while building on {} threads, retrying on one thread",
-					prefixInfo, workers, parallelFailure
-				);
+		try {
+			List<IListElementInfo<?>> elements = new ArrayList<>(infos);
+			int workers = workerCount(elements.size());
+			int threadsUsed = 1;
+			ISearchStorage<IListElement<?>> storage;
+			if (workers > 1) {
+				try {
+					storage = buildParallel(prefixInfo, elements, workers);
+					threadsUsed = workers;
+				} catch (RuntimeException | LinkageError parallelFailure) {
+					LOGGER.warn(
+						"jeasync: the {} index failed while building on {} threads, retrying on one thread",
+						prefixInfo, workers, parallelFailure
+					);
+					storage = buildSequential(prefixInfo, elements);
+				}
+			} else {
 				storage = buildSequential(prefixInfo, elements);
 			}
-		} else {
-			storage = buildSequential(prefixInfo, elements);
-		}
 
-		long elapsed = (System.nanoTime() - started) / 1_000_000L;
-		if (elapsed >= LOG_THRESHOLD_MILLIS) {
-			LOGGER.info(
-				"Search index for prefix {} took {} ms over {} ingredients on {} thread(s)",
-				prefixInfo, elapsed, elements.size(), threadsUsed
-			);
+			long elapsed = (System.nanoTime() - started) / 1_000_000L;
+			if (elapsed >= LOG_THRESHOLD_MILLIS) {
+				LOGGER.info(
+					"Search index for prefix {} took {} ms over {} ingredients on {} thread(s)",
+					prefixInfo, elapsed, elements.size(), threadsUsed
+				);
+			}
+			return new PrefixedSearchable<>(storage, prefixInfo);
+		} finally {
+			TooltipCrashLog.flushSummary();
 		}
-		return new PrefixedSearchable<>(storage, prefixInfo);
 	}
 
 	private static int workerCount(int elements) {
@@ -118,15 +124,20 @@ public final class SearchIndexBuild {
 		List<IListElementInfo<?>> infos
 	) {
 		ISearchStorageBuilder<IListElement<?>> builder = prefixInfo.createStorageBuilder();
-		for (IListElementInfo<?> info : infos) {
-			Collection<String> strings = prefixInfo.getStrings(info);
-			IListElement<?> element = info.getElement();
-			for (String string : strings) {
-				String trimmed = string.trim();
-				if (!trimmed.isEmpty()) {
-					builder.put(trimmed, element);
+		TooltipCrashLog.enterSearch();
+		try {
+			for (IListElementInfo<?> info : infos) {
+				Collection<String> strings = prefixInfo.getStrings(info);
+				IListElement<?> element = info.getElement();
+				for (String string : strings) {
+					String trimmed = string.trim();
+					if (!trimmed.isEmpty()) {
+						builder.put(trimmed, element);
+					}
 				}
 			}
+		} finally {
+			TooltipCrashLog.exitSearch();
 		}
 		return builder.build();
 	}
@@ -188,17 +199,22 @@ public final class SearchIndexBuild {
 		int expected = Math.max(1, (to - from) * 4);
 		List<String> keys = new ArrayList<>(expected);
 		List<IListElement<?>> elements = new ArrayList<>(expected);
-		for (int i = from; i < to; i++) {
-			IListElementInfo<?> info = infos.get(i);
-			Collection<String> strings = prefixInfo.getStrings(info);
-			IListElement<?> element = info.getElement();
-			for (String string : strings) {
-				String trimmed = string.trim();
-				if (!trimmed.isEmpty()) {
-					keys.add(trimmed);
-					elements.add(element);
+		TooltipCrashLog.enterSearch();
+		try {
+			for (int i = from; i < to; i++) {
+				IListElementInfo<?> info = infos.get(i);
+				Collection<String> strings = prefixInfo.getStrings(info);
+				IListElement<?> element = info.getElement();
+				for (String string : strings) {
+					String trimmed = string.trim();
+					if (!trimmed.isEmpty()) {
+						keys.add(trimmed);
+						elements.add(element);
+					}
 				}
 			}
+		} finally {
+			TooltipCrashLog.exitSearch();
 		}
 		return new Shard(keys, elements);
 	}
