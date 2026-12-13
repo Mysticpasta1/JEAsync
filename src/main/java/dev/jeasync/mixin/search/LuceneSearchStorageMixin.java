@@ -47,7 +47,7 @@ import java.util.ArrayList;
  * {@link IOException} as upstream does. The writer uses Lucene's defaults; batching is what keeps
  * the pending strings from being held until the index closes.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = LuceneSearchStorage.class, remap = false)
 public abstract class LuceneSearchStorageMixin {

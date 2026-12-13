@@ -25,7 +25,7 @@ import java.util.Optional;
  * <p>
  * Lookups return a snapshot taken under the lock. The uid computation stays outside it.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(targets = "mezz.jei.library.ingredients.RegisteredIngredientIndex", remap = false)
 public abstract class RegisteredIngredientIndexMixin<T> {

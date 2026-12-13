@@ -44,7 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * reaches the implementation reflectively and a shape the library does not have simply falls to
  * the next step. When nothing answers, the original exception is left standing.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(targets = "mezz.jei.common.config.ConfigManagerAdapter$ConfigFile", remap = false)
 public abstract class ConfigManagerAdapterMixin {

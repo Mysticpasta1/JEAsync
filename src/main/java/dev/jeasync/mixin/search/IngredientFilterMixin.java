@@ -67,7 +67,7 @@ import java.util.stream.Stream;
  * plugin startup. {@link #jeiAsyncBuildDeferredSearch()} fills them in after that returns, from
  * the element info cache, so the string allocations do not overlap recipe registration.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.gui.ingredients.IngredientFilter.class, remap = false)
 public abstract class IngredientFilterMixin {

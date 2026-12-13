@@ -32,7 +32,7 @@ import java.util.Collection;
  * mean the start ran before the sync arrived; JEI re-inspects on the sync landing anyway, so the
  * notice is noise. JEI's own "sent recipes but none were usable" error stays visible.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = JeiStarter.class, remap = false)
 public abstract class JeiStarterMixin {

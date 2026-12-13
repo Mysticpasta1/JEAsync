@@ -44,7 +44,7 @@ import java.util.stream.Stream;
  * stack in a one-second cache. Items with a subtype interpreter still take the original path,
  * because their id depends on nbt.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.library.recipes.collect.RecipeMap.class, remap = false)
 public abstract class RecipeMapMixin {

@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * recipe that asked for it. Search runs later and uses the cache, because those wrappers stay
  * alive and the hit saves a stack.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = TypedItemStack.class, remap = false)
 public abstract class TypedItemStackMixin {

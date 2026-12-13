@@ -20,7 +20,7 @@ import java.util.Optional;
  * {@code ConcurrentHashMap}; each compute is instead done under its own map's monitor. The icon
  * cache was added in 15.62 and needs the same treatment as the name cache.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.neoforge.platform.ModHelper.class, remap = false)
 public abstract class ModHelperMixin {

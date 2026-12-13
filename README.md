@@ -9,7 +9,7 @@ This is **not** a fork of JEI. It depends on a published JEI release as an ordin
 patches it at runtime with mixins.
 
 - **Mod id:** `jeasync` (display name `jeasync`)
-- **Targets:** Minecraft `1.21.1`, NeoForge `21.1.268`, JEI `19.76.1.481`
+- **Targets:** Minecraft `1.21.1`, NeoForge `21.1.268`, JEI `19.76.1.484`
 - **Optional compatibility targets:** JEI++ `1.1.0` (CurseForge file `9729247`), Recoleta `0.2.2`
   (CurseForge file `8444173`)
 - **Java:** 21
@@ -162,7 +162,7 @@ The mixins overwrite internal methods (`RecipeManager.addRecipes`, `ErrorUtil.as
 None of that is covered by JEI's API contract, so it is not stable across releases - 15.75 to 19.76
 moved package-private classes, rewrote the startup observer, changed subtype lookup return types,
 renamed the legacy UID accessors, and replaced typed item stack NBT with data components.
-`neoforge.mods.toml` therefore pins exactly `[19.76.1.481]`: only the JEI release this build was verified against is
+`neoforge.mods.toml` therefore pins exactly `[19.76.1.484]`: only the JEI release this build was verified against is
 accepted, and older releases are not supported. Addon compatibility (JEI++ and Recoleta) is
 separate and stays; only the JEI version range moves with each JEI update.
 

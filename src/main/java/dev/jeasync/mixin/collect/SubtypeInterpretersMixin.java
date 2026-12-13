@@ -22,7 +22,7 @@ import java.util.Map;
  * map's monitor - including the check-then-put in {@code addInterpreter}, which is a
  * read-modify-write on the map and so has to be atomic rather than two separately-locked steps.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.library.ingredients.subtypes.SubtypeInterpreters.class, remap = false)
 public abstract class SubtypeInterpretersMixin {

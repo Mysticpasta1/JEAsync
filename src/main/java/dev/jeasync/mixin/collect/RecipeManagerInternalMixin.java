@@ -83,7 +83,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * {@code Recipe} objects can be keyed, so a plugin's synthetic recipes under a listed type register
  * untouched.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.library.recipes.RecipeManagerInternal.class, remap = false)
 public abstract class RecipeManagerInternalMixin {

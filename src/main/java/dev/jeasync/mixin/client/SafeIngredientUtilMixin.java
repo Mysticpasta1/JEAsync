@@ -35,7 +35,7 @@ import java.util.Set;
  * <p>
  * The other two sets are replaced as well so every access through this class has the same rules.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = SafeIngredientUtil.class, remap = false)
 public abstract class SafeIngredientUtilMixin {

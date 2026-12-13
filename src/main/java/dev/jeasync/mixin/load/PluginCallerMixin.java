@@ -92,7 +92,7 @@ import java.util.function.Consumer;
  * file. Distributing the adapter is not where that state is decided, so the phase's threading
  * stays as above.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.library.load.PluginCaller.class, remap = false, priority = 0)
 public abstract class PluginCallerMixin {

@@ -68,7 +68,7 @@ import java.util.Set;
  * as the lookups without touching the method body. See
  * {@link dev.jeasync.mixin.collect.IngredientSetMixin} for the same trade on the other class.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = ElementSearch.class, remap = false)
 public abstract class ElementSearchMixin {

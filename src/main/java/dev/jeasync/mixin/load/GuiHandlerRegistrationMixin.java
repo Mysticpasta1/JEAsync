@@ -26,7 +26,7 @@ import java.util.Map;
  * and the stream throws {@code ConcurrentModificationException}. The screen-handler map and the
  * global-handler list are plain collections too.
  * <p>
- * Targets upstream 19.76.1.481.
+ * Targets upstream 19.76.1.484.
  */
 @Mixin(value = mezz.jei.library.load.registration.GuiHandlerRegistration.class, remap = false)
 public abstract class GuiHandlerRegistrationMixin {
