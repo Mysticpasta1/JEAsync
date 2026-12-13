@@ -53,3 +53,6 @@ config="jeasync.nep.mixins.json"
 
 [[mixins]]
 config="jeasync.jeed.mixins.json"
+
+[[mixins]]
+config="jeasync.ironsspellbooks.mixins.json"

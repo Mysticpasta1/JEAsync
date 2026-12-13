@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.jeasync.mixin.compat",
+  "plugin": "dev.jeasync.mixin.compat.IronSpellbooksCompatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "IronSpellbooksClientPlayerImplMixin",
+    "IronSpellbooksClientPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

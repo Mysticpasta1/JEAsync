@@ -47,6 +47,16 @@ several subsystems changed enough that the old patch could not be reused as-is:
   by the event bus, but it spams the log and drops Astral Sorcery's tooltip lines from the search
   index. An optional mixin iterates the registry's name map instead, skipping the malformed slot.
   It is applied only when Astral Sorcery is installed.
+- **Iron's Spellbooks tooltip guard:** Iron's Spellbooks 3.16.4 formats scroll, spellbook and
+  Infernal armor tooltips from `MinecraftInstanceHelper`'s current client player. Those paths read
+  curios, post `ModifySpellLevelEvent` on the game bus, and read Iron's cooldown and cast-time
+  attributes. During an async search build the render thread is still ticking, and the lazy
+  attribute inserts race the same player's `AttributeMap`; Additional Attributes' spell-level
+  handler is the stack in the report, ending in fastutil's rehash with `Index -1 out of bounds for
+  length 257`. An optional guard makes the client-player lookup return null off the client thread,
+  which those paths already treat as "no current player". Player-specific lines are left out of
+  the search index, and normal tooltips on the client thread are unchanged. It is applied only
+  when Iron's Spellbooks is installed.
 - **Removed:** the 1.20.1-only per-mod patches. Avaritia, Apotheosis, Create, Iron's Spells,
   Mekanism, JEED, Tinkers with Enchants, Supplementaries, Capsule, Industrial Foregoing, Conduit,
   Sack Colouring and Almost Fluidified all changed their internals for 1.21.1, and carrying a
@@ -151,9 +161,10 @@ computation was spread over 10 to 16 threads and the result was `mod_names` goin
 140 ms - against a run-to-run spread of more than a second. The work is allocation-bound rather
 than CPU-bound: `mod_names` alone allocates a set, a regex matcher and a lowercased copy per
 ingredient, and the resulting garbage collection does not scale the way the CPU work would. The
-`tooltips` prefix is the larger cost and is left sequential regardless, because its strings come
-from `IIngredientRenderer.getTooltip`, which is plugin code, and calling that from several threads
-at once is not something this add-on is prepared to assume is safe.
+`tooltips` prefix is the larger cost, and its strings come from `IIngredientRenderer.getTooltip`,
+which is arbitrary plugin code. It is sharded like the rest, so a renderer that reaches live
+client state or other thread-confined data needs a guard; the port-status section lists the cases
+found so far and how each one is made safe without changing what the client thread shows.
 
 ## Why the version is pinned exactly
 
